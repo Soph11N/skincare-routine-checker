@@ -1,16 +1,86 @@
+:root {
+  --blue-950: #0f2557;
+  --blue-900: #1e3a8a;
+  --blue-800: #1e40af;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-200: #bfdbfe;
+  --blue-100: #dbeafe;
+  --blue-50: #eff6ff;
+
+  --sky-700: #0369a1;
+  --sky-100: #e0f2fe;
+  --sky-50: #f0f9ff;
+
+  --white: #ffffff;
+  --bg-canvas: #f5f8ff;
+  --bg-subtle: #f8fafc;
+  --border: #dbe4f3;
+  --border-strong: #c7d5ec;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --danger-700: #b91c1c;
+  --danger-200: #fecaca;
+  --danger-50: #fef2f2;
+
+  --warn-700: #b45309;
+  --warn-200: #fde68a;
+  --warn-50: #fffbeb;
+
+  --shadow-sm: 0 1px 2px rgba(15, 37, 87, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(30, 58, 138, 0.09),
+    0 2px 6px -1px rgba(15, 37, 87, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(30, 58, 138, 0.14);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --ring: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: rgb(255, 250, 245);
-  color: #000000;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  background: radial-gradient(
+      circle at top right,
+      rgba(219, 234, 254, 0.7),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at top left,
+      rgba(224, 242, 254, 0.65),
+      transparent 38%
+    ),
+    var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  color: var(--blue-950);
+  letter-spacing: -0.015em;
 }
 
 h1 {
-  font-size: 24px;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0;
 }
 
 button,
@@ -18,17 +88,42 @@ input,
 select,
 textarea {
   font: inherit;
-  color: rgb(0, 0, 0);
+  color: var(--text-primary);
 }
 
 button {
-  color: rgb(3, 27, 10);
-  background-color: rgb(255, 254, 251);
   cursor: pointer;
 }
 
 input,
 select,
 textarea {
-  padding: 8px;
+  background-color: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: var(--ring);
+}
+
+a {
+  color: var(--blue-700);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--blue-50);
+  color: var(--blue-800);
+  padding: 2px 6px;
+  border-radius: 5px;
 }

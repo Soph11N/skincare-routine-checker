@@ -6,6 +6,7 @@ import { auth } from "./firebase";
 import Navbar from "./components/Navbar";
 import Profile from "./pages/Profile";
 import Routines from "./pages/Routines";
+import InteractionChecker from "./pages/InteractionChecker";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ProtectedRoute from "./pages/ProtectedRoute";
@@ -17,64 +18,65 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (currentUser) => {
-        setUser(currentUser);
-        setLoading(false);
-      }
-    );
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
 
     return unsubscribe;
   }, []);
 
   if (loading) {
-    return <p>Loading...</p>;
+    return (
+      <div className="app-loading">
+        <div className="spinner" aria-hidden="true" />
+        <p>Loading Skincare Routine Checker...</p>
+      </div>
+    );
   }
 
   return (
     <BrowserRouter>
-      <Navbar user={user} />
+      <div className="app-shell">
+        <Navbar user={user} />
 
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Navigate
-              to={user ? "/routines" : "/login"}
-              replace
-            />
-          }
-        />
-        <Route
-          path="/login"
-          element={
-            user ? <Navigate to="/routines" replace /> : <Login />
-          }
-        />
-        <Route
-          path="/signup"
-          element={
-            user ? <Navigate to="/profile" replace /> : <Signup />
-          }
-        />
-        <Route
-          path="/routines"
-          element={
-            <ProtectedRoute user={user}>
-              <Routines user={user} />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute user={user}>
-              <Profile user={user} />
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Navigate to={user ? "/routines" : "/login"} replace />
+            }
+          />
+          <Route
+            path="/login"
+            element={user ? <Navigate to="/routines" replace /> : <Login />}
+          />
+          <Route
+            path="/signup"
+            element={user ? <Navigate to="/profile" replace /> : <Signup />}
+          />
+          <Route
+            path="/checker"
+            element={<InteractionChecker user={user} />}
+          />
+          <Route
+            path="/routines"
+            element={
+              <ProtectedRoute user={user}>
+                <Routines user={user} />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute user={user}>
+                <Profile user={user} />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </div>
     </BrowserRouter>
   );
 }
