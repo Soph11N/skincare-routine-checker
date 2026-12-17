@@ -1,5 +1,15 @@
-python converter 
+Transcripts:
+- https://chatgpt.com/share/6b2338c8-bc78-83e8-af80-1829ce61ff12
+- https://chatgpt.com/share/6b233844-1798-83e8-aa88-d0e4461a18e2
 
-.slice(0,20)
+Changes implemented:
+- I first asked Chatgpt to give me an outline for my project. The outline it generated helped me know which
+files I should create and how I should approach the project
+- I asked chatgpt for help implementing my data set. It first told me to make a new dataset with only a few
+products since the project was ony for a class, but I insisted on using the entire skincare dataset to 
+make it more interactive. Chatgpt recommended that I converted my jsonl file to a json file, and wrote the 
+python code to convert it to a json file. It then helped me develop my prodectSearch file and the functions 
+in the file. 
+- It suggested that I only display 20 products at a time when user search for a product and to use .slice(0,20)
+to implement that.
 
-ingredientchecker.js
